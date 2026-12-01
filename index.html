@@ -78,7 +78,7 @@ section.view.on{display:flex}
 .muted{color:var(--muted);font-size:.9rem}
 ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .hero{overflow:hidden;background:var(--paper)}
-.hero img[hidden]{display:none!important}
+.hero img[hidden],.sheet[hidden]{display:none!important}
 .hero svg{display:block;width:100%;height:auto}
 .hero .txt{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px}
 .two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
@@ -301,6 +301,7 @@ footer{margin-top:28px;color:var(--glow);font-size:.82rem;opacity:.85}
     <h2>Clubes e atividades</h2>
     <p>O livro só diz que a escola tem atividades extracurriculares. Esta lista foi <span class="mark">criada para a nossa mesa</span> como ponto de partida: o mestre confirma quais existem, e vocês podem inventar outros.</p>
     <p class="muted">Cada clube traz uma pergunta para ajudar a encaixar seu personagem.</p>
+    <div class="chips" id="clubChips"></div>
   </div>
   <div class="grid" id="clubes"></div>
 </section>
@@ -310,6 +311,11 @@ footer{margin-top:28px;color:var(--glow);font-size:.82rem;opacity:.85}
   <div class="sheet">
     <h2>Ilhas celestes por perto</h2>
     <p>Para os alunos, as ilhas são playground e mistério ao mesmo tempo, longe dos olhos dos adultos. Quanto menos explorada, mais perigosa.</p>
+  </div>
+  <div class="sheet" id="mapaBox" hidden>
+    <h2>Mapa da região</h2>
+    <div class="scroll"><img src="mapa.jpg" alt="Mapa das ilhas celestes em volta da Escola Castelo Alto" onload="document.getElementById('mapaBox').hidden=false" style="display:block;width:100%;min-width:560px;height:auto"></div>
+    <p class="muted">O mapa está em inglês. Castle High é Castelo Alto, Cloud Nine Diner é a Lanchonete nas Nuvens, The Corner Store é a Loja da Esquina, Sailor's Stadium é o Estádio de Marenheiro e Happyland Coaster Park é o Parque Terra Feliz.</p>
   </div>
   <div class="grid" id="ilhas"></div>
 </section>
@@ -489,19 +495,41 @@ function drawNpc(){const g=$('#npcs');g.innerHTML='';NPC.filter(n=>gSel==='Todos
 drawNpc();
 
 /* ---------- clubes (criação da mesa) ---------- */
-[['Liga de Corrida de Vassouras','Plataforma de pouso','Corridas entre torres, com recorde anotado na parede do vestiário.','Quem você quer muito ultrapassar?'],
- ['Coletivo de Surfe de Lâmina','Parapeitos','Manobras em cima de espadas e machados. Meio proibido, muito popular.','Qual foi sua pior queda?'],
- ['Jornal O Alísio','Biblioteca','O jornal dos alunos. A direção vetou a matéria sobre os desaparecidos.','Que pauta você publicaria escondido?'],
- ['Rádio Pirata 88 Nuvens','Corredores esquecidos','Transmite de um lugar que ninguém acha. Toca katari rock e lê boatos no ar.','Você sabe quem é a voz da rádio?'],
- ['Sociedade de Arqueologia Celeste','Clerestório','Tenta traduzir o vitral e estuda as ruínas das ilhas vizinhas.','Que ruína você sonha em explorar?'],
- ['Grêmio de Teatro','Teatro','Uma peça por semestre e muito drama nos bastidores.','Qual papel você nunca vai conseguir e por quê?'],
- ['Mãos na Terra','Átrio','Cuida do jardim e cataloga plantas trazidas das ilhas.','Que planta você trouxe sem autorização?'],
- ['Turma do Estábulo','Plataforma de pouso','Alimenta e escova as montarias em troca de horas de voo.','Qual criatura só obedece você?'],
- ['Círculo de Duelos','Ginásio','Duelos não letais com juiz, regra e torcida.','Quem é seu rival declarado?'],
- ['Cartógrafos dos Corredores','Corredores esquecidos','Os veteranos que guardam o mapa inacabado da escola.','O que você faria para ver esse mapa?'],
- ['Clube de Informática','Biblioteca','Tenta descobrir quem construiu os computadores que já estavam lá.','O que apareceu na tela aquela noite?'],
- ['Banda de Garagem','Dutos de ar','A acústica dos dutos é ótima. O risco de ligarem a ventilação também.','Qual é o nome da banda?']
-].forEach(([n,l,d,q])=>$('#clubes').append(el('div','card',`<div class="tags"><span class="tag">${l}</span></div><h3>${n}</h3><p>${d}</p><p class="note">${q}</p>`)));
+const CLUBES=[
+ ['Voo e esporte','Liga de Corrida de Vassouras','Plataforma de pouso','Corridas entre torres, com recorde anotado na parede do vestiário.','Quem você quer muito ultrapassar?'],
+ ['Voo e esporte','Coletivo de Surfe de Lâmina','Parapeitos','Manobras em cima de espadas e machados. Meio proibido, muito popular.','Qual foi sua pior queda?'],
+ ['Voo e esporte','Torcida das Serpes','Ginásio','As líderes de torcida da escola. Acrobacia aérea, pompom e informação privilegiada sobre todo mundo.','O que você faria para entrar na equipe?'],
+ ['Voo e esporte','Círculo de Duelos','Ginásio','Duelos não letais com juiz, regra e torcida.','Quem é seu rival declarado?'],
+ ['Voo e esporte','Turma do Estábulo','Plataforma de pouso','Alimenta e escova as montarias em troca de horas de voo.','Qual criatura só obedece você?'],
+ ['Voo e esporte','Clube de Tática','Ginásio','Xadrez, jogos de guerra e análise de combates famosos. Leva a nota de torre muito a sério.','Que plano seu deu errado de um jeito épico?'],
+ ['Magia sombria','Sociedade de Necromancia','Catacumbas','Estuda os mortos com autorização da escola. Quase sempre. O esqueleto mascote se chama Seu Osvaldo.','Com quem do outro lado você queria falar?'],
+ ['Magia sombria','Roda dos Pactuados','Catacumbas','Grupo de apoio para quem tem patrono. Comparam cláusulas, reclamam de exigências e trocam dicas.','O que seu patrono pediu que você ainda não fez?'],
+ ['Magia sombria','Coven da Lua Cheia','Átrio','Bruxos que se reúnem à noite para fazer talismãs, pragas leves e chá.','Em quem você já rogou uma praga?'],
+ ['Magia sombria','Clube do Susto','Corredores esquecidos','Histórias de terror, sessões espíritas e visitas a lugares assombrados. Tem lista de espera.','O que você viu e ninguém acreditou?'],
+ ['Magia sombria','Círculo de Invocação','Clerestório','Treina círculos e chama entidades pequenas, sob supervisão. Teurgia de um lado da sala, necromancia do outro.','O que você invocou e não conseguiu mandar embora?'],
+ ['Magia e ofícios','Oficina de Artefatos','Arsenal','Tuning de vassoura, troca de fragmento celeste e invenções que voam torto.','Que modificação ilegal você fez no seu artefato?'],
+ ['Magia e ofícios','Laboratório de Poções','Dutos de ar','Alquimia depois da aula. A bruma dos dutos deixa tudo mais forte e mais imprevisível.','Qual poção sua deu um efeito que ninguém esperava?'],
+ ['Magia e ofícios','Mãos na Terra','Átrio','Cuida do jardim e cataloga plantas trazidas das ilhas.','Que planta você trouxe sem autorização?'],
+ ['Magia e ofícios','Brigada de Cura','Clerestório','Alunos de Esplendor que fazem plantão na enfermaria e nos jogos.','Quem você curou e nunca agradeceu?'],
+ ['Magia e ofícios','Observatório','Parapeitos','Astronomia, adivinhação e turnos de madrugada no telescópio.','O que você viu numa ilha vizinha?'],
+ ['Magia e ofícios','Clube de Ilusão','Teatro','Truques, disfarces e pegadinhas elaboradas. Os professores já desistiram de achar os culpados.','Qual foi sua melhor pegadinha?'],
+ ['Artes e mídia','Jornal O Alísio','Biblioteca','O jornal dos alunos. A direção vetou a matéria sobre os desaparecidos.','Que pauta você publicaria escondido?'],
+ ['Artes e mídia','Rádio Pirata 88 Nuvens','Corredores esquecidos','Transmite de um lugar que ninguém acha. Toca katari rock e lê boatos no ar.','Você sabe quem é a voz da rádio?'],
+ ['Artes e mídia','Grêmio de Teatro','Teatro','Uma peça por semestre e muito drama nos bastidores.','Qual papel você nunca vai conseguir e por quê?'],
+ ['Artes e mídia','Banda de Garagem','Dutos de ar','A acústica dos dutos é ótima. O risco de ligarem a ventilação também.','Qual é o nome da banda?'],
+ ['Artes e mídia','Clube de Informática','Biblioteca','Tenta descobrir quem construiu os computadores que já estavam lá.','O que apareceu na tela aquela noite?'],
+ ['Artes e mídia','Mesa de Jogos','Biblioteca','Jogos de tabuleiro e um RPG em que os personagens são contadores num mundo sem magia.','Qual é o seu personagem?'],
+ ['Exploração e mistério','Sociedade de Arqueologia Celeste','Clerestório','Tenta traduzir o vitral e estuda as ruínas das ilhas vizinhas.','Que ruína você sonha em explorar?'],
+ ['Exploração e mistério','Cartógrafos dos Corredores','Corredores esquecidos','Os veteranos que guardam o mapa inacabado da escola.','O que você faria para ver esse mapa?'],
+ ['Exploração e mistério','Vigília dos Nove','Pátio','Alunos que se recusam a esquecer os desaparecidos. Guardam fotos, juntam pistas e desconfiam dos adultos.','Qual dos nove você conhecia?'],
+ ['Exploração e mistério','Clube da Torre Trancada','Pátio','Meia dúzia de obcecados que anotam toda noite a hora em que a janela acende.','Qual é a sua teoria?'],
+ ['Vida escolar','Grêmio Estudantil','Teatro','Organiza o baile, negocia com a direção e disputa eleição todo semestre.','Você votou em quem?'],
+ ['Vida escolar','Clube de Debate','Teatro','Discute de tudo, de ética da necromancia a se surfe de lâmina é esporte.','Qual opinião sua irrita todo mundo?'],
+ ['Vida escolar','Cozinha Encantada','Pátio','Culinária mágica. O bolo que canta parabéns foi um sucesso; o que grita, não.','Qual receita sua saiu do controle?']];
+const CCAT=['Todos',...new Set(CLUBES.map(c=>c[0]))];let cSel='Todos';
+CCAT.forEach(g=>{const b=el('button','chip',g);b.type='button';b.setAttribute('aria-pressed',g===cSel);b.onclick=()=>{cSel=g;document.querySelectorAll('#clubChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawClubes()};$('#clubChips').append(b)});
+function drawClubes(){const g=$('#clubes');g.innerHTML='';CLUBES.filter(c=>cSel==='Todos'||c[0]===cSel).forEach(([c,n,l,d,q])=>g.append(el('div','card',`<div class="tags"><span class="tag ${c==='Magia sombria'?'hot':'hl'}">${c}</span><span class="tag">${l}</span></div><h3>${n}</h3><p>${d}</p><p class="note">${q}</p>`)))}
+drawClubes();
 
 /* ---------- ilhas ---------- */
 [['Akroepis','Ruínas','Colunas tombadas, aquedutos e labirintos em três dimensões, tudo estranhamente bem conservado. Arqueólogos adoram. Muitos não voltam.'],
