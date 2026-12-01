@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia do Calouro de Castelo Alto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel+Decorative:wght@700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Ideia: um caderno de calouro aberto sob o céu da madrugada. Fundo celeste com estrelas e névoa luminosa;
+   o conteúdo vive em folhas pautadas com margem vermelha, furos de fichário, fita adesiva e anotações à mão.
+   Mundo visual único, sem troca de tema. */
+:root{
+  color-scheme:dark;
+  --night:#101636; --dusk:#3a2f78; --dawn:#7a5aa8; --glow:#c3ceff; --gold:#f3d27a; --aqua:#8ff3e4;
+  --paper:#fbf7ea; --ink:#1b2450; --muted:#586088; --rule:#cfdcf0; --margin:#e79a9a; --line:#c4cde6;
+  --accent:#c8453a; --hl:#ffe36e; --on-hl:#1b2450; --deep:#3046a8; --chip:#eef1fb;
+  --display:"Cinzel Decorative","Palatino Linotype",Georgia,serif; --body:"Figtree","Segoe UI",system-ui,sans-serif; --hand:"Caveat","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--night)}
+body{margin:0;color:var(--ink);font:400 16px/1.55 var(--body);background-color:var(--night);
+  background-image:
+   radial-gradient(1.4px 1.4px at 12% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 22%,#fff 50%,transparent 51%),
+   radial-gradient(1.6px 1.6px at 46% 6%,var(--gold) 50%,transparent 51%),radial-gradient(1px 1px at 63% 17%,#fff 50%,transparent 51%),
+   radial-gradient(1.3px 1.3px at 81% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 26%,var(--aqua) 50%,transparent 51%),
+   radial-gradient(1px 1px at 7% 31%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 54% 29%,#fff 50%,transparent 51%),
+   radial-gradient(60% 320px at 80% 0,rgba(143,243,228,.20),transparent 70%),radial-gradient(70% 380px at 10% 120px,rgba(195,206,255,.22),transparent 70%),
+   linear-gradient(180deg,var(--night) 0,var(--dusk) 520px,var(--dawn) 1100px,var(--dusk) 1900px,var(--night) 100%);
+  background-size:520px 420px,520px 420px,520px 420px,520px 420px,520px 420px,520px 420px,520px 420px,520px 420px,100% 100%,100% 100%,100% 100%;
+  background-repeat:repeat,repeat,repeat,repeat,repeat,repeat,repeat,repeat,no-repeat,no-repeat,no-repeat}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font:700 clamp(1.5rem,6.2vw,2.5rem)/1.15 var(--display);color:#fff;text-shadow:0 0 18px rgba(195,206,255,.75),0 0 46px rgba(143,243,228,.35)}
+h2{font:700 1.08rem/1.25 var(--display);color:var(--deep)}
+h3{font:700 .98rem var(--body);color:var(--ink)}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 56px}
+header.top{padding:22px 0 12px;display:flex;flex-direction:column;gap:6px}
+.eyebrow{font:600 .72rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.sub{color:var(--glow);max-width:60ch}
+nav.tabs{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px 0;background:linear-gradient(180deg,var(--night) 70%,rgba(16,22,54,0));display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;align-items:flex-end}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--glow);font:600 .86rem var(--body);padding:8px 13px 9px;border:1px solid rgba(195,206,255,.45);border-bottom:0;border-radius:10px 10px 0 0;background:rgba(195,206,255,.10)}
+nav.tabs a[aria-current="page"]{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:0 -4px 22px rgba(195,206,255,.55)}
+section.view{display:none;flex-direction:column;gap:22px;padding-top:22px}
+section.view.on{display:flex}
+/* folha de caderno */
+.sheet,.hero{position:relative;border-radius:4px 10px 10px 4px;box-shadow:0 0 0 1px rgba(27,36,80,.12),0 10px 34px rgba(8,10,40,.55),0 0 46px rgba(195,206,255,.28)}
+.sheet{background:
+   radial-gradient(circle at 13px 22px,var(--dusk) 0 5px,transparent 5.5px) 0 0/26px 64px repeat-y,
+   linear-gradient(90deg,transparent 33px,var(--margin) 33px 34.5px,transparent 34.5px),
+   repeating-linear-gradient(180deg,transparent 0 27px,var(--rule) 27px 28px),var(--paper);
+  padding:22px 16px 20px 46px;display:flex;flex-direction:column;gap:12px}
+.sheet::before{content:"";position:absolute;top:-9px;right:26px;width:86px;height:22px;background:rgba(243,210,122,.78);transform:rotate(3deg);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sheet>p,.sheet li{max-width:65ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+/* ficha pautada / post-it */
+.card{position:relative;background:linear-gradient(180deg,#e9eefc 0 30px,transparent 30px),var(--paper);border:1px solid var(--line);border-top:3px solid var(--deep);border-radius:4px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:0 6px 18px rgba(8,10,40,.45),0 0 26px rgba(195,206,255,.18)}
+.sheet .card{box-shadow:1px 2px 0 rgba(27,36,80,.18)}
+.card p{font-size:.95rem}
+.card h2{font-size:1rem}
+.tag{display:inline-block;font:700 .68rem var(--body);letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.tag.hot{background:var(--accent);color:#fff;border-color:transparent}
+.tag.hl{background:var(--hl);color:var(--on-hl);border-color:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.mark{background:linear-gradient(180deg,transparent 15%,var(--hl) 15% 88%,transparent 88%);color:var(--on-hl);padding:0 3px}
+.note{font:700 1.28rem/1.25 var(--hand);color:var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--deep);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--deep);color:#fff;box-shadow:0 0 14px rgba(48,70,168,.55)}
+.btn{border:1.5px solid var(--ink);background:var(--hl);color:var(--on-hl);border-radius:8px;padding:10px 16px;font-weight:700;box-shadow:2px 3px 0 var(--ink);align-self:flex-start}
+.btn:active{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.detail{border-left:4px solid var(--accent);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:6px;min-height:92px}
+.muted{color:var(--muted);font-size:.9rem}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.hero{overflow:hidden;background:var(--paper)}
+.hero svg{display:block;width:100%;height:auto}
+.hero .txt{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tower{cursor:pointer;text-align:left;color:var(--ink)}
+.tower[aria-pressed="true"]{border-top-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(243,210,122,.7)}
+.cls{cursor:pointer;text-align:left;color:var(--ink)}
+.cls.dim{opacity:.3}
+.cls .more{display:none;flex-direction:column;gap:6px;border-top:1px dashed var(--line);padding-top:8px}
+.cls[aria-expanded="true"] .more{display:flex}
+.dice{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.die{width:74px;height:74px;border-radius:14px;display:grid;place-items:center;font:700 1.7rem var(--body);font-variant-numeric:tabular-nums}
+.die.h{background:radial-gradient(circle at 30% 25%,#fff7c9,var(--gold));color:var(--ink);box-shadow:0 0 22px rgba(243,210,122,.9)}
+.die.f{background:radial-gradient(circle at 30% 25%,#5a4aa8,var(--night));color:#fff;box-shadow:0 0 22px rgba(90,74,168,.8)}
+.die small{display:block;font:700 .6rem var(--body);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.npc{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+.face{width:96px;height:120px;border:5px solid #fff;border-bottom-width:14px;border-radius:2px;display:grid;place-items:center;font:700 1.4rem var(--display);color:#fff;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(8,10,40,.4);transform:rotate(-2deg)}
+.card:nth-child(even) .face{transform:rotate(1.5deg)}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.missing{position:absolute;bottom:0;left:0;right:0;background:var(--accent);color:#fff;font:700 .56rem var(--body);letter-spacing:.08em;text-align:center;padding:2px 0;text-transform:uppercase}
+.diary{background:repeating-linear-gradient(transparent 0 30px,var(--rule) 30px 31px),#fffdf3;border:1px solid var(--line);border-radius:3px;padding:8px 16px 12px;font:700 1.3rem/31px var(--hand);color:var(--deep);transform:rotate(-.6deg);box-shadow:1px 2px 6px rgba(27,36,80,.2)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}
+.scroll{overflow-x:auto}
+footer{margin-top:28px;color:var(--glow);font-size:.82rem;opacity:.85}
+@media (prefers-reduced-motion:no-preference){.die.roll{animation:r .35s}@keyframes r{50%{transform:rotate(12deg) scale(1.08)}}
+  h1{animation:tw 5s ease-in-out infinite alternate}@keyframes tw{to{text-shadow:0 0 26px rgba(195,206,255,.95),0 0 60px rgba(143,243,228,.55)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="eyebrow">Daggerheart · cenário de campanha</span>
+  <h1>Guia do Calouro de Castelo Alto</h1>
+  <p class="sub">Tudo o que você precisa saber antes de criar seu personagem: o mundo, a escola, as torres, as classes, como se voa e quem é quem.</p>
+</header>
+<nav class="tabs" id="tabs" aria-label="Seções"></nav>
+
+<!-- MUNDO -->
+<section class="view" id="v-mundo">
+  <div class="hero">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Ilustração: um castelo sobre uma ilha flutuante entre nuvens">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a44"/><stop offset=".6" stop-color="#5a4aa8"/><stop offset="1" stop-color="#f0b7c8"/></linearGradient></defs>
+      <rect width="800" height="300" fill="url(#g)"/>
+      <circle cx="660" cy="62" r="52" fill="#fff" opacity=".12"/><circle cx="660" cy="62" r="30" fill="#fdf6d8"/><g fill="#fff"><circle cx="90" cy="40" r="2"/><circle cx="210" cy="70" r="1.5"/><circle cx="300" cy="28" r="2"/><circle cx="520" cy="44" r="1.6"/><circle cx="580" cy="110" r="1.4"/><circle cx="740" cy="140" r="2"/><circle cx="40" cy="130" r="1.5"/></g><ellipse cx="400" cy="262" rx="46" ry="34" fill="#8ff3e4" opacity=".35"/>
+      <g fill="#e9e4ff" opacity=".75"><ellipse cx="130" cy="230" rx="130" ry="26"/><ellipse cx="250" cy="250" rx="110" ry="22"/><ellipse cx="640" cy="240" rx="150" ry="28"/><ellipse cx="90" cy="80" rx="70" ry="14" opacity=".6"/><ellipse cx="560" cy="130" rx="60" ry="11" opacity=".6"/></g>
+      <polygon points="270,170 530,170 470,225 420,236 400,288 380,236 330,225" fill="#4a5a78"/>
+      <polygon points="385,236 415,236 400,290" fill="#8ff3e4"/>
+      <rect x="262" y="160" width="276" height="14" rx="6" fill="#3f9b57"/>
+      <g fill="#f3ede0" stroke="#1b2450" stroke-width="3">
+        <rect x="330" y="110" width="140" height="52"/>
+        <rect x="300" y="84" width="34" height="78"/><rect x="466" y="96" width="34" height="66"/>
+        <rect x="380" y="52" width="40" height="110"/><rect x="430" y="120" width="24" height="42" fill="#c9d6e2"/>
+      </g>
+      <g fill="#c8453a" stroke="#1b2450" stroke-width="3"><polygon points="296,84 317,48 338,84"/><polygon points="462,96 483,64 504,96"/><polygon points="376,52 400,10 424,52"/></g>
+      <rect x="390" y="130" width="20" height="32" rx="10" fill="#1b2450"/>
+      <g stroke="#1b2450" stroke-width="3" fill="none"><path d="M120 150 q30 -18 62 -6"/><path d="M182 144 l14 -8 m-14 8 l15 4 m-15 -4 l12 12"/></g>
+      <circle cx="150" cy="132" r="9" fill="#1b2450"/><path d="M142 142 q10 10 22 2 l-4 14 h-14z" fill="#c8453a"/>
+    </svg>
+    <div class="txt">
+      <h2>Carros e cavaleiros, varinhas e celulares flip</h2>
+      <p>O mundo é moderno: tem TV, tênis, shopping e banda de rock. A magia nunca sumiu, só ficou fora de moda. Séculos atrás, cristais chamados <span class="mark">fragmentos celestes</span> acordaram de uma vez e ergueram castelos, florestas e cidades inteiras para as nuvens. Hoje as pessoas navegam o céu como antes navegavam o mar.</p>
+      <p>Numa dessas ilhas fica a <strong>Escola Castelo Alto</strong>, um internato de ensino médio onde se aprende magia, esgrima, voo e álgebra. Vocês são calouros. E alunos estão desaparecendo.</p>
+      <div class="tags"><span class="tag hl">Aventuresco</span><span class="tag hl">Divertido</span><span class="tag hl">Melodramático</span><span class="tag hl">Sonhador</span><span class="tag">Amizade e lealdade</span><span class="tag">Curiosidade e rebelião</span><span class="tag">Mágico versus moderno</span><span class="tag">Crescer</span></div>
+    </div>
+  </div>
+  <div class="sheet">
+    <h2>Como se joga aqui</h2>
+    <div class="grid" id="principios"></div>
+  </div>
+  <div class="sheet">
+    <h2>Vocabulário do céu</h2>
+    <p class="muted">Toque numa palavra.</p>
+    <div class="chips" id="glossChips"></div>
+    <div class="detail" id="glossOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ESCOLA -->
+<section class="view" id="v-escola">
+  <div class="sheet">
+    <h2>A vida no internato</h2>
+    <ul class="plain">
+      <li>O castelo é de granito, fica sobre uma rocha pontuda e tem um fragmento celeste enorme saindo por baixo. Ele segue os ventos num percurso de um ano e ancora em cidades portuárias para reabastecer.</li>
+      <li>Calouros são divididos em <strong>grupos de torre</strong> de 2 a 5 alunos que dividem dormitório e fazem projetos juntos. O grupo de vocês é um desses.</li>
+      <li>Além das notas individuais, cada grupo recebe uma <strong>nota de torre</strong> por projetos, atividades extras e comportamento.</li>
+      <li>Aqui os <span class="mark">domínios são matérias</span>. Você foca nos dois da sua classe, mas pode se inscrever em qualquer aula.</li>
+    </ul>
+  </div>
+  <div class="sheet">
+    <h2>Mapa do campus</h2>
+    <p class="muted">Toque num lugar para ver que aula acontece lá e o que os alunos comentam.</p>
+    <div class="chips" id="campusChips"></div>
+    <div class="detail" id="campusOut" aria-live="polite"></div>
+  </div>
+  <div class="sheet">
+    <h2>Fora da sala de aula</h2>
+    <div class="two">
+      <div><h3>Montarias</h3><p>Grifos, rocas e até uma serpe velha moram nos estábulos. Voar neles é privilégio de quem conquista a confiança da escola.</p></div>
+      <div><h3>Poleiros</h3><p>Cabaninhas com asas e patas que vêm quando chamadas. Para os alunos mais velhos, ter um poleiro é como ter carro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TORRES -->
+<section class="view" id="v-torres">
+  <div class="sheet">
+    <h2>Em qual torre vocês moram?</h2>
+    <p>O grupo inteiro escolhe <strong>uma</strong> torre na sessão zero. Ela define o decano de vocês e o jeito da campanha. As outras viram casa de amigos, rivais e crushes.</p>
+    <p class="muted">Toque para marcar a sua favorita e levar o voto para a mesa. A marcação fica só no seu aparelho.</p>
+  </div>
+  <div class="grid" id="torres"></div>
+  <div class="sheet"><p id="votoOut" class="note">Nenhuma torre marcada ainda.</p></div>
+</section>
+
+<!-- CLASSES -->
+<section class="view" id="v-classes">
+  <div class="sheet">
+    <h2>Monte sua grade</h2>
+    <p>Sua classe decide as duas matérias principais. Filtre por matéria para ver quem estuda o quê, e toque numa classe para abrir os detalhes.</p>
+    <div class="chips" id="domChips"></div>
+    <p class="muted" id="domInfo">Mostrando todas as classes.</p>
+  </div>
+  <div class="grid" id="classes"></div>
+  <div class="sheet">
+    <h2>Ancestralidades e comunidades</h2>
+    <p>Todas estão liberadas. Imagine elfos de jeans, fungris vendo TV e quachos no supermercado. Não importa quanto tempo sua ancestralidade vive: aqui todo mundo é adolescente.</p>
+    <p>Fadas, aetheris e quem mais já voa por conta própria ainda pode ter um artefato celeste, só pelo estilo.</p>
+  </div>
+</section>
+
+<!-- VOO -->
+<section class="view" id="v-voo">
+  <div class="sheet">
+    <h2>Todo mundo voa</h2>
+    <p>Cada aluno recebe um <span class="mark">artefato celeste</span>: um objeto com um fragmento celeste que voa sob o seu comando. Não precisa saber magia para usar.</p>
+    <ul class="plain">
+      <li>Voar segue o movimento normal: até o alcance <strong>próximo</strong> você se desloca como parte da ação.</li>
+      <li>Para ir além disso, faça um teste ou gaste sua ação principal.</li>
+      <li>Ficar Imobilizado ou Vulnerável, perder o artefato ou sofrer dano grave pode derrubar você do céu por um tempo, se o mestre decidir.</li>
+    </ul>
+  </div>
+  <div class="sheet">
+    <h2>Crie seu artefato</h2>
+    <h3>O que ele é</h3><div class="chips" id="artTipo"></div>
+    <h3>Como ele é</h3><div class="chips" id="artJeito"></div>
+    <h3>De onde veio</h3><div class="chips" id="artOrigem"></div>
+    <div class="diary" id="artOut" aria-live="polite"></div>
+    <button class="btn ghost" id="artCopy" type="button">Copiar descrição</button>
+  </div>
+  <div class="sheet">
+    <h2>Seu estilo de voo</h2>
+    <p class="muted">Qualquer atributo serve para manobrar. Toque para ver como.</p>
+    <div class="chips" id="attrChips"></div>
+    <div class="detail" id="attrOut" aria-live="polite"></div>
+    <p class="note">Surfe de lâmina: voar em pé sobre uma espada ou machado encantado. Os professores odeiam. É permitido.</p>
+  </div>
+</section>
+
+<!-- REGRAS -->
+<section class="view" id="v-regras">
+  <div class="sheet">
+    <h2>Os Dados de Dualidade</h2>
+    <p>Todo teste importante usa dois d12: o de <strong>Esperança</strong> e o de <strong>Medo</strong>. Some os dois, mais seu atributo, e compare com a Dificuldade. O dado mais alto diz o clima da cena.</p>
+    <div class="dice">
+      <div class="die h" id="dH"><span>7<small>Esperança</small></span></div>
+      <div class="die f" id="dF"><span>4<small>Medo</small></span></div>
+      <button class="btn" id="rollBtn" type="button">Rolar</button>
+    </div>
+    <div class="detail" id="rollOut" aria-live="polite"></div>
+  </div>
+  <div class="sheet">
+    <h2>O básico da ficha</h2>
+    <div class="scroll"><table>
+      <tr><th>Termo</th><th>O que é</th></tr>
+      <tr><td><strong>Esperança</strong></td><td>Seu combustível. Gaste para usar uma Experiência, ajudar um aliado ou ativar habilidades. Máximo de 6.</td></tr>
+      <tr><td><strong>Medo</strong></td><td>O combustível do mestre. Ele gasta para complicar a cena e ativar os adversários.</td></tr>
+      <tr><td><strong>PV</strong></td><td>Pontos de Vida. Dano menor marca 1, dano maior marca 2, dano grave marca 3.</td></tr>
+      <tr><td><strong>PF</strong></td><td>Pontos de Fadiga. O custo de muitas habilidades e de situações tensas.</td></tr>
+      <tr><td><strong>Evasão</strong></td><td>O número que o adversário precisa alcançar para acertar você.</td></tr>
+      <tr><td><strong>Limiares</strong></td><td>Dois números da sua armadura que dizem se um dano é menor, maior ou grave.</td></tr>
+      <tr><td><strong>Cartas de domínio</strong></td><td>Seus feitiços e técnicas. Em Castelo Alto, é o que você aprendeu em aula.</td></tr>
+    </table></div>
+  </div>
+  <div class="sheet">
+    <h2>Regras especiais de Castelo Alto</h2>
+    <div class="grid">
+      <div class="card"><span class="tag hot">Dano não letal</span><p>Duelos, pegadinhas mágicas e brigas de corredor podem machucar sem matar. Em momentos dramáticos o mestre pode deixar vocês escolherem.</p></div>
+      <div class="card"><span class="tag hot">Morte fora de cena</span><p>Se a mesa quiser, um movimento de morte vira semanas na enfermaria ou ser mandado para casa pelo resto do semestre.</p></div>
+      <div class="card"><span class="tag hot">Voe por sua vida</span><p>Nem todo monstro se enfrenta de frente. Fugir, despistar e levar o inimigo para uma armadilha conta como vitória.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GENTE -->
+<section class="view" id="v-gente">
+  <div class="sheet">
+    <h2>Quem é quem</h2>
+    <p class="muted">O que qualquer calouro já ouviu nos corredores. Os retratos entram aqui quando ficarem prontos.</p>
+    <div class="chips" id="npcChips"></div>
+  </div>
+  <div class="grid" id="npcs"></div>
+</section>
+
+<!-- CLUBES -->
+<section class="view" id="v-clubes">
+  <div class="sheet">
+    <h2>Clubes e atividades</h2>
+    <p>O livro só diz que a escola tem atividades extracurriculares. Esta lista foi <span class="mark">criada para a nossa mesa</span> como ponto de partida: o mestre confirma quais existem, e vocês podem inventar outros.</p>
+    <p class="muted">Cada clube traz uma pergunta para ajudar a encaixar seu personagem.</p>
+  </div>
+  <div class="grid" id="clubes"></div>
+</section>
+
+<!-- ILHAS -->
+<section class="view" id="v-ilhas">
+  <div class="sheet">
+    <h2>Ilhas celestes por perto</h2>
+    <p>Para os alunos, as ilhas são playground e mistério ao mesmo tempo, longe dos olhos dos adultos. Quanto menos explorada, mais perigosa.</p>
+  </div>
+  <div class="grid" id="ilhas"></div>
+</section>
+
+<!-- MISTÉRIO -->
+<section class="view" id="v-misterio">
+  <div class="sheet">
+    <h2>O que todo mundo sabe</h2>
+    <ul class="plain">
+      <li>No ano letivo passado, <strong>oito alunos</strong> sumiram explorando as ilhas. Nunca tinha sumido tanta gente.</li>
+      <li>A escola não se pronunciou. Nenhum professor fala o nome deles.</li>
+      <li>A diretora Fellowes, quarenta anos no cargo, não voltou neste semestre. Diretore Andorinha assumiu e anda com uma rigidez estranha.</li>
+      <li>Na quinta noite da orientação, logo depois do baile, sumiu o nono: <span class="mark">Riley Averill</span>, do grupo de torre de vocês.</li>
+      <li>A vassoura de Riley não apareceu. A mochila e o diário ficaram no quarto.</li>
+    </ul>
+  </div>
+  <div class="sheet">
+    <h2>Rádio corredor</h2>
+    <p class="muted">Boatos que circulam. Nenhum foi confirmado.</p>
+    <div class="diary" id="boatoOut" aria-live="polite"></div>
+    <button class="btn" id="boatoBtn" type="button">Ouvir outro boato</button>
+  </div>
+  <div class="sheet">
+    <h2>Quem era Riley para você?</h2>
+    <p>Riley é criado pela mesa inteira. Vocês decidem até os pronomes. Na sessão zero, cada um responde uma ou mais perguntas.</p>
+    <div class="detail" id="rileyOut" aria-live="polite"></div>
+    <button class="btn" id="rileyBtn" type="button">Sortear uma pergunta</button>
+  </div>
+  <div class="sheet">
+    <h2>Para pensar antes da sessão zero</h2>
+    <ul class="plain" id="zero"></ul>
+  </div>
+</section>
+
+<footer>Resumo feito para a nossa mesa a partir de <em>Daggerheart: Esperança e Medo</em> (prévia da pré-venda, sujeita a mudanças), do Livro Básico e do playtest <em>The Void</em>. Os clubes e as ancestralidades e aparências dos NPCs são escolhas da mesa.</footer>
+</div>
+
+<script src="retratos.js"></script>
+<script>
+const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const store={get(k){try{return localStorage.getItem('ca-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('ca-'+k,v)}catch(e){}}};
+
+/* ---------- abas ---------- */
+const VIEWS=[['mundo','O mundo'],['escola','A escola'],['torres','Torres'],['classes','Classes'],['voo','Voo'],['regras','Regras'],['gente','Gente'],['clubes','Clubes'],['ilhas','Ilhas'],['misterio','O mistério']];
+VIEWS.forEach(([id,n])=>{const a=el('a','',n);a.href='#'+id;a.dataset.v=id;$('#tabs').append(a)});
+function route(){let v=location.hash.slice(1);if(!VIEWS.some(x=>x[0]===v))v='mundo';
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#tabs a').forEach(a=>{const on=a.dataset.v===v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.scrollIntoView({block:'nearest',inline:'center'})});}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+
+/* seletor genérico: chips que mostram um detalhe */
+function picker(chipsSel,outSel,items,render,start=0){const box=$(chipsSel),out=$(outSel);
+  items.forEach((it,i)=>{const b=el('button','chip',it.n);b.type='button';b.setAttribute('aria-pressed',i===start);
+    b.onclick=()=>{box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));out.innerHTML=render(it)};box.append(b)});
+  out.innerHTML=render(items[start]);}
+
+/* ---------- mundo ---------- */
+[['Conjure feitiços, use tênis','Seja um adolescente moderno num mundo fantástico. Seu grimório é um fichário? Seu escudo tem adesivos? Qual é a sua banda favorita?'],
+ ['Faça a lição de casa','Você ainda é estudante. O mundo está em perigo, você levou um fora e o trabalho de química é para daqui a quatro horas.'],
+ ['Divirta-se nas nuvens','Explore porque é divertido. Faça truques, faça bagunça, ria depois de quase virar comida de dragão.'],
+ ['Voe por sua vida','O céu é o campo de batalha e o voo é sua melhor arma. Viu um monstro grande? Decole.'],
+ ['Aja como adolescente','Coração partido, insegurança e aquele jeans específico importam tanto quanto cuspir fogo.'],
+ ['Procure respostas','Os adultos estão abafando o caso. Tenha um motivo forte para ir atrás dos desaparecidos.']
+].forEach(([t,d])=>$('#principios').append(el('div','card',`<h3>${t}</h3><p>${d}</p>`)));
+picker('#glossChips','#glossOut',[
+ {n:'Fragmento celeste',d:'Cristal que faz as coisas flutuarem. Por séculos foi só joia ou enfeite, até todos acordarem de uma vez. Ninguém sabe o porquê. Dá para minerar nas ilhas ou pescar no ar.'},
+ {n:'A Ascensão',d:'O dia em que os fragmentos acordaram e levaram terras, castelos e gente para o céu. Arqueólogos ainda procuram a causa nas ruínas.'},
+ {n:'Ilha celeste',d:'Qualquer pedaço de terra mantido no ar por um fragmento. Vai de uma rocha onde mal cabe um goblin até cidades inteiras. Elas se movem com o vento e às vezes colidem.'},
+ {n:'Artefato celeste',d:'Objeto com um fragmento embutido que voa sob comando: vassoura, capa, tênis, espada. Todo aluno recebe um.'},
+ {n:'Grupo de torre',d:'Sua equipe de 2 a 5 alunos. Mesmo dormitório, projetos em comum e uma nota coletiva.'},
+ {n:'Decano',d:'O professor responsável por uma torre. O estilo dele vira o estilo de vida de quem mora lá.'},
+ {n:'Poleiro',d:'Cabana pequena com asas e patas, criada com fragmentos. Gosta de carinho atrás da chaminé.'}
+],it=>`<h3>${it.n}</h3><p>${it.d}</p>`);
+
+/* ---------- escola ---------- */
+picker('#campusChips','#campusOut',[
+ {n:'Pátio',a:'Centro social',d:'Onde se almoça, fofoca e treina manobra de vassoura. Semana passada alguém pichou "mentiroso" na estátua do fundador.'},
+ {n:'Arsenal',a:'Aulas de Lâmina',d:'Bancadas lotadas, prateleiras de armas e equipamento de sobrevivência. O melhor material fica num baú que pensa, e poucos professores têm a chave.'},
+ {n:'Átrio',a:'Aulas de Sabedoria',d:'Jardim que já viu dias melhores. Aceita doação de planta selvagem e ninguém pergunta onde você achou.'},
+ {n:'Biblioteca',a:'Aulas de Códice',d:'Livros, mapas e uma sala de informática mais velha que o castelo. Tem pelo menos uma fantasma, que troca um segredo por outro.'},
+ {n:'Catacumbas',a:'Aulas de Pavor',d:'A parte mais funda da escola, só por escada em espiral. Ecoam sons que ninguém conseguiu rastrear.'},
+ {n:'Clerestório',a:'Aulas de Esplendor',d:'Câmara ensolarada onde se reza e se risca inicial no banco. O vitral tem três palavras numa língua que ninguém conhece.'},
+ {n:'Corredores esquecidos',a:'Aulas secretas de Meia-noite',d:'Verdade ou desafio, reuniões clandestinas e aulas que não estão na grade. Os veteranos passam adiante um mapa que nunca foi terminado.'},
+ {n:'Dutos de ar',a:'Aulas de Arcano',d:'Os túneis que movem a ilha. A bruma lá dentro pesa de tanta magia. Duvido você atravessar antes de ligarem as saídas de ar.'},
+ {n:'Ginásio',a:'Aulas de Falange',d:'Pesos, ringues, assembleias e baile. Toda manhã o chão amanhece coberto de cinzas.'},
+ {n:'Parapeitos',a:'Aulas de Valor',d:'O mirante da escola. O telescópio fixo vigia as ilhas vizinhas e também serve para espionar o campus.'},
+ {n:'Teatro',a:'Aulas de Graça',d:'Instrumentos, figurinos e casal se pegando na cabine de luz. Às vezes os refletores piscam num padrão que ninguém decifra.'},
+ {n:'Plataforma de pouso',a:'Aulas de voo e esportes',d:'Descarga de navios, montarias e esportes de vassoura. Duas mantícoras velhas e ranzinzas dormem atrás dos estábulos.'}
+],it=>`<span class="tag hl">${it.a}</span><h3>${it.n}</h3><p>${it.d}</p>`);
+
+/* ---------- torres ---------- */
+const TORRES=[
+ {n:'Zênite',p:'A mais alta',dec:'Decana Parsons',d:'Animada, excêntrica, lápis preso no cabelo. Odeia sala de aula e manda os alunos para fora da escola.',c:'Campanha de missões: os trabalhos escolares levam vocês a explorar outras ilhas.',q:'O que ela quer dizer com "vocês foram escolhidos por um motivo"?'},
+ {n:'Estrela',p:'Boreste',dec:'Decano Hallister, o Técnico',d:'Professor de educação física, bruto e intenso. O ano letivo vira um torneio com uniforme, troféu e placar.',c:'Campanha de azarões: competição, rivalidade entre torres e trabalho em equipe.',q:'Por que ele pega tão pesado com vocês?'},
+ {n:'Proa',p:'Frente',dec:'Decane Lin',d:'Pura tranquilidade, quase sempre no meio de uma soneca. Ninguém fiscaliza nada.',c:'Campanha livre: vocês correm atrás dos próprios objetivos, do jeito que quiserem.',q:'Esse cansaço todo é só cansaço?'},
+ {n:'Austera',p:'Popa',dec:'Decano Lesher',d:'Rigoroso, antiquado, tolerância zero. Janela trancada e toque de recolher cedo.',c:'Campanha de rebeldes: sair escondido, se meter em encrenca e aprender o que não devia.',q:'O que ele esconde por trás de tanta regra?'},
+ {n:'Trancada',p:'Bombordo',dec:'Ninguém',d:'Selada. Uma janela acende toda meia-noite.',c:'Não dá para morar aqui. Ainda.',q:'O que tem lá dentro?',off:true}];
+let voto=store.get('torre');
+function drawTorres(){const g=$('#torres');g.innerHTML='';TORRES.forEach(t=>{const b=el(t.off?'div':'button','card tower',`<div class="tags"><span class="tag">${t.p}</span></div><h2>${t.n}</h2><p><strong>${t.dec}.</strong> ${t.d}</p><p>${t.c}</p><p class="muted">${t.q}</p>`);
+  if(!t.off){b.type='button';b.setAttribute('aria-pressed',voto===t.n);b.onclick=()=>{voto=voto===t.n?null:t.n;store.set('torre',voto||'');drawTorres()}}g.append(b)});
+  $('#votoOut').textContent=voto?`Meu voto: torre ${voto}. Agora é convencer o resto do grupo.`:'Nenhuma torre marcada ainda.'}
+drawTorres();
+
+/* ---------- classes ---------- */
+const DOM={Arcano:'Dutos de ar',Códice:'Biblioteca',Esplendor:'Clerestório',Falange:'Ginásio',Graça:'Teatro',Lâmina:'Arsenal','Meia-noite':'Corredores esquecidos',Pavor:'Catacumbas',Sabedoria:'Átrio',Valor:'Parapeitos',Sangue:'A combinar com o mestre'};
+const CL=[
+ {n:'Bardo',d:['Graça','Códice'],f:'LB',t:'Palavra, música e carisma para virar a cena.',s:'Beletrista (cativa multidões) ou trovador (canções que fortalecem aliados).',k:'Banda da escola, clube de teatro, rádio pirata: o campus é seu palco.'},
+ {n:'Druida',d:['Sabedoria','Arcano'],f:'LB',t:'Magia da natureza e Forma de Fera.',s:'Protetor dos elementos ou protetor da renovação (cura).',k:'No 1º nível nenhuma Forma de Fera voa. Use o artefato até o 2º nível ou combine com o mestre uma forma com asas.'},
+ {n:'Feiticeiro',d:['Arcano','Meia-noite'],f:'LB',t:'Magia inata, bruta e instável.',s:'Elementalista ou primordialista.',k:'O tipo de aluno que explode o laboratório sem querer.'},
+ {n:'Guardião',d:['Valor','Lâmina'],f:'LB',t:'A muralha do grupo. Aguenta pancada e protege os amigos.',s:'Baluarte ou vingador.',k:'O amigo que fica entre o valentão e a turma.'},
+ {n:'Guerreiro',d:['Lâmina','Falange'],f:'LB',t:'Mestre de armas e de combate.',s:'Escolhido da bravura ou escolhido da matança.',k:'Estrela das aulas de esgrima e candidato natural ao surfe de lâmina.'},
+ {n:'Ladino',d:['Meia-noite','Graça'],f:'LB',t:'Sombras, truques e lábia.',s:'Gatuno (sombras) ou mafioso (contatos em todo lugar).',k:'Os Contatos do mafioso valem no campus: numa torre rival ou quando outra escola vem competir.'},
+ {n:'Mago',d:['Códice','Esplendor'],f:'LB',t:'Estudo dedicado da magia.',s:'Discípulo do conhecimento ou discípulo da guerra.',k:'Vive na biblioteca. Provavelmente já conhece a fantasma pelo nome.'},
+ {n:'Patrulheiro',d:['Falange','Sabedoria'],f:'LB',t:'Caçador e rastreador, com ou sem companheiro animal.',s:'Rastreador ou treinador.',k:'O companheiro do treinador pode voar e servir de montaria, com o fragmento na sela. Ele entra em sala de aula, se se comportar.'},
+ {n:'Serafim',d:['Esplendor','Valor'],f:'LB',t:'Guerreiro divino que cura e protege.',s:'Portador divino ou sentinela alada.',k:'A sentinela alada já voa com Asas de Luz. O artefato vira questão de estilo.'},
+ {n:'Assassino',d:['Lâmina','Meia-noite'],f:'EM',t:'Golpes precisos num alvo marcado.',s:'Executores (precisão letal) ou veneficistas (venenos).',k:'Marca da Morte dá dano extra contra um alvo por vez. Com dano não letal, pense em "eliminado do duelo".'},
+ {n:'Bruxo',d:['Sabedoria','Pavor'],f:'EM',t:'Pragas, talismãs e conversa com espíritos.',s:'Sábio da lua ou sábio rústico.',k:'Esconjura inimigos e faz Comunhão com entidades uma vez por descanso longo.'},
+ {n:'Lutador',d:['Valor','Falange'],f:'EM',t:'O corpo é a arma.',s:'Artista marcial (posturas) ou esmagador (golpes brutos).',k:'Golpe desarmado forte e Sequência de Golpes: role o dado até o número cair.'},
+ {n:'Ocultista',d:['Pavor','Graça'],f:'EM',t:'Fez um pacto com um patrono de outro mundo.',s:'Servo do Colérico (destruição) ou servo do Eterno (resistência).',k:'Gasta Pontos de Benesse e rola o Dado de Patrono. Quem é o patrono de um adolescente?'},
+ {n:'Invocador',d:['Sangue','Esplendor'],f:'PT',t:'Invoca entidades de outro mundo que agem por você.',s:'Necromancia (cadáveres, fantasmas, cavaleiro da morte) ou teurgia (anjos, arcanjos, manifestação divina).',k:'Playtest em inglês (Summoner). Marque 1 PF para invocar entidades nos seus círculos. Os Espíritos do Destino obrigam um inimigo a rolar o ataque de novo. Só com aval do mestre.'}];
+const SRC={LB:'Livro Básico',EM:'Esperança e Medo',PT:'Playtest The Void'};
+let domSel=null;
+Object.keys(DOM).forEach(d=>{const b=el('button','chip',d);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{domSel=domSel===d?null:d;drawCl()};$('#domChips').append(b)});
+function drawCl(){document.querySelectorAll('#domChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.textContent===domSel));
+  $('#domInfo').textContent=domSel?`${domSel}: aulas em ${DOM[domSel].toLowerCase()}.`:'Mostrando todas as classes.';
+  document.querySelectorAll('#classes .cls').forEach(c=>c.classList.toggle('dim',!!domSel&&!c.dataset.d.split('|').includes(domSel)))}
+CL.forEach(c=>{const b=el('button','card cls',`<div class="tags"><span class="tag ${c.f==='LB'?'':c.f==='EM'?'hl':'hot'}">${SRC[c.f]}</span></div><h2>${c.n}</h2><p>${c.t}</p><div class="tags">${c.d.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+  <div class="more"><p><strong>Subclasses:</strong> ${c.s}</p><p><strong>Suas aulas:</strong> ${c.d.map(x=>DOM[x]).join(' e ').toLowerCase()}.</p><p><strong>Em Castelo Alto:</strong> ${c.k}</p></div>`);
+  b.type='button';b.dataset.d=c.d.join('|');b.setAttribute('aria-expanded','false');b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');$('#classes').append(b)});
+
+/* ---------- voo ---------- */
+const ART={tipo:['vassoura','skate ou tapete','capa ou jaqueta','par de tênis alados','medalhão','cadeira de rodas ou bengala','escudo','espada ou machado','cajado ou varinha'],
+ jeito:['coberto de adesivos','antigo e remendado','novinho, de marca','teimoso, com vontade própria','que vive zumbindo','pintado à mão'],
+ origem:['herdei de alguém da família','achei numa ruína','eu mesmo montei','ganhei da escola','comprei usado na Loja da Esquina','troquei numa aposta']};
+const art={tipo:store.get('a1')||ART.tipo[0],jeito:store.get('a2')||ART.jeito[0],origem:store.get('a3')||ART.origem[0]};
+function artText(){return `Meu artefato celeste é um(a) ${art.tipo}, ${art.jeito}. De onde veio: ${art.origem}.`}
+[['tipo','#artTipo','a1'],['jeito','#artJeito','a2'],['origem','#artOrigem','a3']].forEach(([k,sel,sk])=>ART[k].forEach(v=>{const b=el('button','chip',v);b.type='button';b.setAttribute('aria-pressed',art[k]===v);
+  b.onclick=()=>{art[k]=v;store.set(sk,v);$(sel).querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$('#artOut').textContent=artText()};$(sel).append(b)}));
+$('#artOut').textContent=artText();
+$('#artCopy').onclick=async e=>{try{await navigator.clipboard.writeText(artText());e.target.textContent='Copiado'}catch(x){e.target.textContent='Selecione o texto acima para copiar'}};
+picker('#attrChips','#attrOut',[
+ {n:'Agilidade',d:'Velocidade e acrobacia. Acelerar, deixar alguém para trás, ganhar de uma criatura alada na corrida.'},
+ {n:'Acuidade',d:'Precisão. O ajuste fino na hora certa para passar por uma fresta ou costurar entre obstáculos.'},
+ {n:'Força',d:'Potência. Atravessar destroços, segurar firme na tempestade, dar um encontrão no rival.'},
+ {n:'Instinto',d:'Intuição. Farejar um atalho, pegar carona numa corrente de ar, sentir o perigo dentro da nuvem.'},
+ {n:'Presença',d:'Estilo. Chamar atenção, distrair, transformar a decolagem num show.'},
+ {n:'Conhecimento',d:'Teoria. Traçar a rota mais eficiente e prever a batida de asa do adversário.'}
+],it=>`<h3>${it.n}</h3><p>${it.d}</p>`);
+
+/* ---------- regras ---------- */
+$('#rollBtn').onclick=()=>{const h=1+Math.floor(Math.random()*12),f=1+Math.floor(Math.random()*12);
+  [['#dH',h,'Esperança'],['#dF',f,'Medo']].forEach(([s,v,l])=>{const d=$(s);d.innerHTML=`<span>${v}<small>${l}</small></span>`;d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll')});
+  $('#rollOut').innerHTML=h===f?`<h3>Total ${h+f}: sucesso crítico</h3><p>Dados iguais. Você acerta automaticamente, ganha 1 Esperança e recupera 1 Ponto de Fadiga.</p>`
+   :h>f?`<h3>Total ${h+f}, com Esperança</h3><p>Você ganha 1 Ponto de Esperança. Se o total bater a Dificuldade, deu tudo certo. Se não bater, você falha, mas com algum alento.</p>`
+   :`<h3>Total ${h+f}, com Medo</h3><p>O mestre ganha 1 Ponto de Medo. Se o total bater a Dificuldade, você consegue, mas com uma complicação. Se não bater, a coisa aperta.</p>`};
+$('#rollOut').innerHTML='<h3>Total 11, com Esperança</h3><p>Exemplo. Toque em Rolar para testar.</p>';
+
+/* ---------- gente ---------- */
+const IMG=window.RETRATOS||{}; /* retratos.js define window.RETRATOS={'Nome':'data:image/...'} */
+const NPC=[
+ {n:'Diretore Andorinha',a:'Aetheris',g:'Direção',c:'#1d3f8f',r:'Direção interina',d:'Chefiava o Departamento Arcano e tinha fama pela energia caótica e pelas aulas criativas. Desde que assumiu, virou outra pessoa: seriedade total e apego às regras. Não comenta a saída de Fellowes.'},
+ {n:'Diretora Fellowes',a:'Galapa',g:'Direção',c:'#5b4a8a',r:'Diretora por 40 anos',d:'Não voltou neste semestre e ninguém explicou. O boato mais forte diz que ela sabia de alguma coisa.',x:'Ausente'},
+ {n:'Sra. Wickett',a:'Gnoma',g:'Direção',c:'#7a5a3a',r:'Assistente da diretoria',d:'A adulta que aparece primeiro quando algo dá errado e que manda todo mundo de volta para o dormitório.'},
+ {n:'Decana Parsons',a:'Katari',g:'Decanos',c:'#d93f24',r:'Torre Zênite',d:'Excêntrica e animada, sempre com um lápis no cabelo e sem tempo para papelada. Prefere aula fora da sala.'},
+ {n:'Decano Hallister',a:'Orc',g:'Decanos',c:'#c98a00',r:'Torre Estrela · "o Técnico"',d:'Professor de educação física. Rude, intenso e com loção pós-barba que chega antes dele.'},
+ {n:'Decane Lin',a:'Fungril',g:'Decanos',c:'#2f8f8f',r:'Torre Proa',d:'Tem fama de tranquilidade e de ausência crônica. Quase sempre no meio de uma soneca. Reclama de dor de cabeça.'},
+ {n:'Decano Lesher',a:'Elfo',g:'Decanos',c:'#3a3f55',r:'Torre Austera',d:'Rigoroso e antiquado. Os alunos juram que ele não foi contratado: foi solto de um caixão na reforma da ala leste.'},
+ {n:'Riley Averill',a:'A mesa decide',g:'Alunos',c:'#2c63c9',r:'Calouro, do seu grupo de torre',d:'Fez amizade com todos vocês em cinco dias. Estava estranho na véspera. A aparência e a história dele a mesa decide junto.',x:'Sumiu'},
+ {n:'Oliver Fleming',a:'Fauno',g:'Alunos',c:'#8a3f6a',r:'Aluno',d:'Um dos oito que sumiram no ano passado, explorando ruínas. Ninguém teve notícia dele desde então.',x:'Sumiu'},
+ {n:'A fantasma da biblioteca',a:'Humana, fantasma',g:'Campus',c:'#6f8fb5',r:'Moradora antiga',d:'Dizem que troca um segredo por outro. Leve um bom.'},
+ {n:'Borrifo',a:'Quacha',g:'Fora do campus',c:'#3f9b57',r:'Dona da Loja da Esquina',d:'Quacha baixinha. Lema: "Se você precisa, eu tenho. Se eu não tenho, você não precisa tanto assim."'},
+ {n:'Alma',a:'Infernis',g:'Fora do campus',c:'#b0457a',r:'Garçonete-chefe da Lanchonete nas Nuvens',d:'Sem paciência para brincadeira e dona das melhores panquecas do céu. Dizem que é uma ocultista poderosa.'}];
+const GR=['Todos',...new Set(NPC.map(n=>n.g))];let gSel='Todos';
+GR.forEach(g=>{const b=el('button','chip',g);b.type='button';b.setAttribute('aria-pressed',g===gSel);b.onclick=()=>{gSel=g;document.querySelectorAll('#npcChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawNpc()};$('#npcChips').append(b)});
+function drawNpc(){const g=$('#npcs');g.innerHTML='';NPC.filter(n=>gSel==='Todos'||n.g===gSel).forEach(n=>{const ini=n.n.replace(/^(Diretor[ae]|Decan[oae]|Sra\.|A)\s/,'').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  g.append(el('div','card',`<div class="npc"><div class="face" style="background:${n.c}">${IMG[n.n]?`<img alt="Retrato de ${n.n}" src="${IMG[n.n]}">`:ini}${n.x?`<span class="missing">${n.x}</span>`:''}</div><div><div class="tags"><span class="tag">${n.g}</span><span class="tag hl">${n.a}</span></div><h3 style="margin:6px 0 2px">${n.n}</h3><p class="muted">${n.r}</p></div></div><p>${n.d}</p>`))})}
+drawNpc();
+
+/* ---------- clubes (criação da mesa) ---------- */
+[['Liga de Corrida de Vassouras','Plataforma de pouso','Corridas entre torres, com recorde anotado na parede do vestiário.','Quem você quer muito ultrapassar?'],
+ ['Coletivo de Surfe de Lâmina','Parapeitos','Manobras em cima de espadas e machados. Meio proibido, muito popular.','Qual foi sua pior queda?'],
+ ['Jornal O Alísio','Biblioteca','O jornal dos alunos. A direção vetou a matéria sobre os desaparecidos.','Que pauta você publicaria escondido?'],
+ ['Rádio Pirata 88 Nuvens','Corredores esquecidos','Transmite de um lugar que ninguém acha. Toca katari rock e lê boatos no ar.','Você sabe quem é a voz da rádio?'],
+ ['Sociedade de Arqueologia Celeste','Clerestório','Tenta traduzir o vitral e estuda as ruínas das ilhas vizinhas.','Que ruína você sonha em explorar?'],
+ ['Grêmio de Teatro','Teatro','Uma peça por semestre e muito drama nos bastidores.','Qual papel você nunca vai conseguir e por quê?'],
+ ['Mãos na Terra','Átrio','Cuida do jardim e cataloga plantas trazidas das ilhas.','Que planta você trouxe sem autorização?'],
+ ['Turma do Estábulo','Plataforma de pouso','Alimenta e escova as montarias em troca de horas de voo.','Qual criatura só obedece você?'],
+ ['Círculo de Duelos','Ginásio','Duelos não letais com juiz, regra e torcida.','Quem é seu rival declarado?'],
+ ['Cartógrafos dos Corredores','Corredores esquecidos','Os veteranos que guardam o mapa inacabado da escola.','O que você faria para ver esse mapa?'],
+ ['Clube de Informática','Biblioteca','Tenta descobrir quem construiu os computadores que já estavam lá.','O que apareceu na tela aquela noite?'],
+ ['Banda de Garagem','Dutos de ar','A acústica dos dutos é ótima. O risco de ligarem a ventilação também.','Qual é o nome da banda?']
+].forEach(([n,l,d,q])=>$('#clubes').append(el('div','card',`<div class="tags"><span class="tag">${l}</span></div><h3>${n}</h3><p>${d}</p><p class="note">${q}</p>`)));
+
+/* ---------- ilhas ---------- */
+[['Akroepis','Ruínas','Colunas tombadas, aquedutos e labirintos em três dimensões, tudo estranhamente bem conservado. Arqueólogos adoram. Muitos não voltam.'],
+ ['Calafrio','Ruínas','Fortalezas cobertas de musgo que mudam as muralhas de lugar para prender quem entra. As masmorras têm mortos-vivos.'],
+ ['Estádio de Marenheiro','Diversão','Arquibancada lotada, banda de uniforme e cachorro-quente voando. Palco de esportes, duelos e competições.'],
+ ['Lanchonete nas Nuvens','Diversão','Aberta 24 horas, com paredes espelhadas e uma jukebox que lê o futuro. Parece existir fora do tempo.'],
+ ['Landren','Perigo','Tijolo caindo, ferro corroído e chaminés que não apagam. Máquinas enferrujadas seguem ordens de alguém. Só aparece à noite.'],
+ ['Loja da Esquina','Compras','Uma ilha do tamanho de uma loja de conveniência. Poção ao lado do refrigerante, arma mágica atrás do balcão.'],
+ ['Mincha','Perigo','Arranha-céus tomados por plantas, monotrilho enferrujado e carros em tom pastel parados na rua. Elementais radioativos e zumbis sorridentes.'],
+ ['Parque Terra Feliz','Assombrado','Parque de diversões abandonado. Tem escorregador que termina fora da ilha e uma roda-gigante que observa. Ótimo para reunião secreta.']
+].forEach(([n,t,d])=>$('#ilhas').append(el('div','card',`<div class="tags"><span class="tag ${t==='Perigo'||t==='Assombrado'?'hot':'hl'}">${t}</span></div><h3>${n}</h3><p>${d}</p>`)));
+
+/* ---------- mistério ---------- */
+const BOATOS=['Todos os desaparecidos eram da mesma torre. Foi o decano deles.','Era um culto. Eles foram iniciados.','Um dragão faminto anda caçando em volta da escola.','É o Ladrão da Noite, que anda pelas torres depois do toque de recolher.','Eles descobriram alguma coisa na escola e a diretora Fellowes deu um jeito neles.','Um aluno foi para a detenção só por pendurar uma bandeira em homenagem a um amigo sumido.'];
+let bi=0;const showB=()=>$('#boatoOut').textContent='"'+BOATOS[bi]+'"';showB();$('#boatoBtn').onclick=()=>{bi=(bi+1)%BOATOS.length;showB()};
+const RILEY=['Como Riley era e como se vestia?','Que hobby ou interesse aproximou vocês dois?','Que apelido você deu a Riley?','Como Riley decorou o canto dele no dormitório?','O que Riley fez na orientação que te fez rir?','Que segredo Riley te contou?','O que Riley vivia rabiscando no caderno?','Qual era o lugar favorito de Riley na escola?','Com quem Riley brigou na orientação, e por quê?','Você encontrou Riley chorando na segunda noite. O que ele te confiou?'];
+$('#rileyOut').innerHTML='<p class="muted">Toque no botão para sortear.</p>';
+$('#rileyBtn').onclick=()=>{$('#rileyOut').innerHTML=`<p class="note">${RILEY[Math.floor(Math.random()*RILEY.length)]}</p>`};
+['Por que você veio estudar em Castelo Alto? Sua família apoiou, obrigou ou tentou impedir?','De quem você fez amizade na orientação, e o que essa pessoa tem a ver com os desaparecidos?','Qual professor já gosta de você? Qual já pegou implicância?','Escolha uma habilidade sua e conte em que aula você aprendeu.','Você entrou na torre que queria? O que mais te surpreendeu nela?','Um grupo de outra torre se declarou rival de vocês. Por quê?'
+].forEach(q=>$('#zero').append(el('li','',q)));
+</script>
+</body>
+</html>
