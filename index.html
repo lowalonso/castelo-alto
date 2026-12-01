@@ -78,6 +78,7 @@ section.view.on{display:flex}
 .muted{color:var(--muted);font-size:.9rem}
 ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .hero{overflow:hidden;background:var(--paper)}
+.hero img[hidden]{display:none!important}
 .hero svg{display:block;width:100%;height:auto}
 .hero .txt{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px}
 .two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
@@ -119,6 +120,7 @@ footer{margin-top:28px;color:var(--glow);font-size:.82rem;opacity:.85}
 <!-- MUNDO -->
 <section class="view" id="v-mundo">
   <div class="hero">
+    <img src="cabecalho.jpg" alt="Ilustração de abertura da Escola Castelo Alto" hidden onload="this.hidden=false;this.nextElementSibling.style.display='none'" style="display:block;width:100%;height:auto">
     <svg viewBox="0 0 800 300" role="img" aria-label="Ilustração: um castelo sobre uma ilha flutuante entre nuvens">
       <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a44"/><stop offset=".6" stop-color="#5a4aa8"/><stop offset="1" stop-color="#f0b7c8"/></linearGradient></defs>
       <rect width="800" height="300" fill="url(#g)"/>
