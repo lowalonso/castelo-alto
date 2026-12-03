@@ -1905,6 +1905,13 @@ function abrirFicha(s,ro){
   setMode("play");
 }
 function novaFicha(){ ficha=fichaVazia(); editingId=null; step=0; setMode("wizard"); }
+function subirNivel(){
+  if(!cur||cur.ro) return;
+  ficha=cur.ficha; editingId=cur.id; sincronizarNivel();
+  const alvo=(ficha.nivel||1)+1; if(alvo>3) return;
+  if(alvo===2) ficha.sobeNv2=true; else ficha.sobeNv3=true;
+  sincronizarNivel(); step=STEPS.indexOf("Nível "+alvo); setMode("wizard");
+}
 function editarFicha(){ if(!cur||cur.ro) return; ficha=cur.ficha; editingId=cur.id; step=0; setMode("wizard"); }
 function salvarDoCriador(){
   sincronizarNivel();
@@ -2087,7 +2094,7 @@ function renderPlay(){
   h+=`<div class="phead" style="--tc:${cor}"><h1>${esc(ficha.nome||"Sem nome")}</h1>
     <div class="sub">${esc([ficha.classe,ficha.subclasse].filter(Boolean).join(" · "))} · Nível ${s.nivel}${ficha.pronomes?" · "+esc(ficha.pronomes):""}</div>
     <div class="sub">${esc([ficha.ancestralidade==="Ancestralidade Mista"?mistaLabel():ficha.ancestralidade,ficha.comunidade,ficha.transformacao].filter(Boolean).join(" · "))}${ficha.nacao&&ficha.nacao!=="Ainda não decidimos"?" · Torre "+esc(ficha.nacao):""}</div>
-    <div class="acts">${cur.ro?"":`<button class="btn sm" data-a="edit">Editar / subir de nível</button>`}<button class="btn sm alt" data-a="pdf">PDF</button>${cur.ro?"":`<button class="btn sm alt" data-a="link">Copiar link</button><button class="btn sm alt" data-a="code">Copiar código</button>`}</div>
+    <div class="acts">${cur.ro?"":(s.nivel<3?`<button class="btn sm" style="background:var(--gold2);border-color:var(--gold2)" data-a="lvl">Subir para o nível ${s.nivel+1}</button>`:"")+`<button class="btn sm alt" data-a="edit">Editar ficha</button>`}<button class="btn sm alt" data-a="pdf">PDF</button>${cur.ro?"":`<button class="btn sm alt" data-a="link">Copiar link</button><button class="btn sm alt" data-a="code">Copiar código</button>`}</div>
     <div id="codeOut"></div></div>`;
 
   // estado
@@ -2275,6 +2282,7 @@ function playClick(e){
     if(P.pf<s.fadiga) P.pf++; dmgOut={nome:"Sequência de Golpes (d"+dd+")",tot:rs.reduce((a,b)=>a+b,0),txt:rs.join(" + ")+" · 1 PF marcado",tipo:"adicional"}; }
   else if(ds.a==="addc"){ const n=$("#newCnt").value.trim(); if(n){ P.custom.push({n:n.slice(0,40),v:0,max:99}); } }
   else if(ds.a==="edit"){ editarFicha(); return; }
+  else if(ds.a==="lvl"){ subirNivel(); return; }
   else if(ds.a==="home"){ cur=null; setMode("home"); return; }
   else if(ds.a==="pdf"){ if(window.jspdf&&window.jspdf.jsPDF){ try{ generatePDF(); }catch(err){ restOut="Não consegui gerar o PDF."; render(); } } else { restOut="A biblioteca de PDF não carregou. Confira a conexão."; render(); } return; }
   else if(ds.a==="link"){ if(!cur.owner||!FB){ const o=$("#codeOut"); o.innerHTML=""; o.appendChild(el("p","warn","A ficha ainda não chegou na nuvem. Espere aparecer \"Salvo na nuvem\" no topo e tente de novo.")); return; }
