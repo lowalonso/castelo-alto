@@ -1780,7 +1780,7 @@ let rollSt={attr:null,exps:[],adv:0,mod:0,out:null};
 let dmgOut=null, restOut=null;
 const LS_KEY="hc-fichas-v1";
 
-function playVazio(){ return {pv:0,pf:0,arm:0,esp:2,ouro:[1,0,0],cont:{},custom:[],reserva:[],cond:[],notas:"",inv:"",postura:null,marca:""}; }
+function playVazio(){ return {pv:0,pf:0,arm:0,esp:2,ouro:[1,0,0],cont:{},custom:[],reserva:[],cond:[],notas:"",inv:"",postura:null,marca:"",itens:[],usos:{},estado:{},txt:{}}; }
 function loadLocal(){ try{ const o=JSON.parse(localStorage.getItem(LS_KEY)||"{}"); if(o&&typeof o==="object") SHEETS=o; }catch(e){ SHEETS={}; } }
 function saveLocal(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(SHEETS)); }catch(e){} }
 function vivas(){ return Object.values(SHEETS).filter(s=>s&&!s.del&&s.ficha).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)); }
@@ -1999,8 +1999,7 @@ function recursos(s){
   if(cl==="Invocador"){ add("e1","Espíritos do Destino",nv,"Total de Entidades: até "+nv+"."); add("e2",sc==="Teurgia"?"Anjos":"Cadáveres Rastejantes",nv,"2º círculo."); }
   if(cl==="Serafim") add("ora","Dados de Oração (d4)",Math.max(1,AF[ca]||1),"Role no início da sessão; anote aqui quantos restam.");
   if(cl==="Guardião") add("det","Dado de Determinação",nv>=5?6:4,"Valor atual do dado. 0 = não está Determinado.");
-  if(sc==="Escolhido da Matança") add("mat","Dados de Matança (d6)",s.proficiencia,"Máximo igual à Proficiência.");
-  if(cl==="Bardo") add("insp","Dados de Inspiração dados na sessão",1,"Uma vez por sessão. Dado: "+(nv>=5?"d8":"d6")+".");
+  if(sc==="Escolhido da Matança") add("mat","Dados de Matança (d6)",s.proficiencia,"Ao rolar com Esperança, guarde 1d6 aqui em vez de ganhar Esperança. No fim da sessão, cada dado vira 1 Esperança.");
   if(cl==="Mago") add("pad","Padrões Estranhos: número escolhido",12,"Ao rolar esse número num Dado de Dualidade: +1 Esperança ou −1 PF.");
   if(ficha.comunidade==="Marítima") add("mare","Marcadores de Maré",nv,"Ganhe 1 ao rolar com Medo.");
   if(ficha.transformacao==="Vampiro") add("vamp","Marcadores de sangue",6,"Sem marcadores, todos os seus testes têm desvantagem.");
@@ -2008,6 +2007,30 @@ function recursos(s){
   (cur.play.custom||[]).forEach((c,i)=>r.push({k:"x:"+i,label:c.n,max:c.max||99,custom:i}));
   return r;
 }
+// ---------- usos "uma vez por…" ----------
+function escopoDe(t){ const m=String(t).match(/uma vez por (descanso longo|descanso|sessão|cena)/i); return m?m[1].toLowerCase():null; }
+function usos(){
+  const l=[], cl=CLASSES[ficha.classe], sc=cl&&cl.subclasses[ficha.subclasse];
+  const add=(k,label,esc)=>{ if(esc&&!l.some(x=>x.k===k)) l.push({k,label,esc}); };
+  if(ficha.subclasse==="Trovador"){ ["Canção Comovente","Canção Épica","Canção Relaxante"].forEach(n=>add("u:"+n,n,"descanso longo")); }
+  if(cl){
+    // habilidades de classe: separa por frase "Nome — texto" ou blocos conhecidos
+    if(ficha.classe==="Bardo") add("u:Inspiração","Inspiração (dar dados ao grupo)","sessão");
+    else if(ficha.classe==="Guardião") add("u:Determinação","Determinação","descanso longo");
+    else if(ficha.classe==="Feiticeiro") add("u:Canalizar Poder Bruto","Canalizar Poder Bruto","descanso longo");
+    else if(ficha.classe==="Bruxo") add("u:Comunhão","Comunhão","descanso longo");
+    else add("u:"+cl.classe.nome,cl.classe.nome,escopoDe(cl.classe.txt));
+  }
+  if(sc&&ficha.subclasse!=="Trovador") sc.fundamentais.forEach(f=>add("u:"+f.n,f.n,escopoDe(f.t)));
+  const anc=ficha.ancestralidade==="Ancestralidade Mista"?mistaFeats():(ANCESTRALIDADES[ficha.ancestralidade]||[]);
+  anc.forEach(f=>add("u:"+f.n,f.n,escopoDe(f.t)));
+  const co=COMUNIDADES[ficha.comunidade]; if(co) add("u:"+co.n,co.n,escopoDe(co.t));
+  (TRANSFORMACOES[ficha.transformacao]||[]).forEach(f=>add("u:"+f.n,f.n,escopoDe(f.t)));
+  maoCartas().forEach(k=>{ const cd=cartaDe(k); if(cd) add("u:"+cd.n,cd.n+" (carta)",escopoDe(cd.t)); });
+  return l;
+}
+function limpaUsos(escopos){ const P=cur.play; usos().forEach(u=>{ if(escopos.includes(u.esc)) delete P.usos[u.k]; }); }
+
 function parseDano(str){ const m=String(str).match(/d(\d+)(?:\+d(\d+))?(?:\+(\d+))?/); if(!m) return null; return {d1:+m[1],d2:m[2]?+m[2]:0,bonus:m[3]?+m[3]:0,mag:/mág/.test(str)}; }
 function rolarDano(nome,str,prof){
   const p=parseDano(str); if(!p) return;
@@ -2106,6 +2129,15 @@ function renderPlay(){
   if(!ap&&!as) h+=`<p class="hint">Nenhuma arma escolhida.</p>`;
   if(dmgOut) h+=`<div class="rollout" role="status">${dmgOut.tot} de dano ${dmgOut.tipo}<small>${esc(dmgOut.nome)}: ${esc(dmgOut.txt)}</small></div>`;
   if(ficha.classe==="Lutador") h+=`<p class="note">Dado de Sequência: <b>${nAv("seq")?"d6":"d4"}</b>. <button class="btn sm alt" data-a="seq">Rolar Sequência de Golpes (1 PF)</button></p>`;
+  if(!cur.ro){
+    const opt=(arr,selI,filtro)=>arr.map((it,i)=>filtro(it)?`<option value="${i}"${i===selI?" selected":""}>${esc(it.n)}</option>`:"").join("");
+    const lut=ficha.classe==="Lutador";
+    h+=`<details class="fx"><summary><span>Trocar equipamento</span><small>arma e armadura</small></summary><div class="fb">
+      <label class="fld" for="eqP">Arma principal</label><select class="txt" id="eqP" data-eq="armaPrim">${opt(ARMAS_PRIMARIAS,ficha.armaPrim,it=>lut||!it.lutador)}</select>
+      <label class="fld" for="eqS">Arma secundária</label><select class="txt" id="eqS" data-eq="armaSec">${opt(ARMAS_SECUNDARIAS,ficha.armaSec||0,()=>true)}</select>
+      <label class="fld" for="eqA">Armadura</label><select class="txt" id="eqA" data-eq="armadura">${opt(ARMADURAS,ficha.armadura,()=>true)}</select>
+      <p class="note">Evasão, armadura e limiares se ajustam sozinhos. Arma de duas mãos tira a secundária.</p></div></details>`;
+  }
   const armd=ficha.armadura!=null?ARMADURAS[ficha.armadura]:null;
   if(armd) h+=`<p class="note">Armadura: <b>${esc(armd.n)}</b>${armd.hab&&armd.hab!=="—"?" · "+esc(armd.hab):""}</p>`;
   h+=`</div>`;
@@ -2116,6 +2148,16 @@ function renderPlay(){
   rec.forEach(r=>{ const v=r.custom!=null?(P.custom[r.custom].v||0):(P.cont[r.k]||0);
     h+=`<div class="cnt"><div class="cl">${esc(r.label)}${r.hint?`<small>${esc(r.hint)}</small>`:""}${r.custom!=null?`<small><button class="btn sm danger" style="padding:4px 10px;min-height:0;margin-top:4px" data-rmc="${r.custom}">Remover</button></small>`:""}</div>
       <div class="cc"><button data-ck="${esc(r.k)}" data-cd="-1" data-cm="${r.max}" aria-label="Diminuir ${esc(r.label)}">−</button><b>${v}</b><button data-ck="${esc(r.k)}" data-cd="1" data-cm="${r.max}" aria-label="Aumentar ${esc(r.label)}">+</button></div></div>`; });
+  const est=(k,label,dica)=>{ const on=!!P.estado[k]; h+=`<div class="cnt"><div class="cl">${esc(label)}${dica?`<small>${esc(dica)}</small>`:""}</div><div class="cc"><button class="nacao-opt${on?" sel":""}" style="width:auto;height:auto;border-radius:999px" data-est="${k}" aria-pressed="${on}">${on?"Ativo":"Inativo"}</button></div></div>`; };
+  const txt=(k,label,ph)=>{ h+=`<label class="fld" for="tx_${k}">${esc(label)}</label><input class="txt" id="tx_${k}" data-tx="${k}" placeholder="${esc(ph)}" value="${esc(P.txt[k]||"")}">`; };
+  if(ficha.classe==="Druida"){ est("fera","Forma de Fera","Marque 1 PF para entrar. Marcar o último PV tira você da forma."); txt("fera","Forma atual","Ex.: Lobo, Urso, Águia…"); }
+  if(ficha.classe==="Guardião") est("determ","Determinado","Reduz dano físico em uma categoria e soma o dado ao dano.");
+  if(ficha.classe==="Patrulheiro") txt("presa","Marca da Presa: alvo","Quem está marcado?");
+  if(ficha.subclasse==="Treinador") txt("comp","Companheiro animal","Nome, espécie e como ele está");
+  if(ficha.subclasse==="Elementalista") txt("elem","Elemento","Água, Ar, Fogo, Relâmpago ou Terra");
+  if(ficha.subclasse==="Protetor dos Elementos"){ est("canal","Canalizando um elemento","Marque 1 PF; dura até dano grave ou descanso."); txt("canalEl","Elemento canalizado","Água, Ar, Fogo ou Terra"); }
+  if(ficha.transformacao==="Lobisomem") est("lobo","Forma de Lobo","+1d10 em ataques e dano. Esperança ganha vira PF.");
+  if(ficha.classe==="Ocultista"){ est("manto","Fúria/Manto do Patrono ativo","Dura até dano grave ou o fim da cena."); }
   if(ficha.classe==="Assassino") h+=`<label class="fld" for="marcaIn">Marcado de Morte</label><input class="txt" id="marcaIn" data-f="marca" placeholder="Quem é o alvo?" value="${esc(P.marca||"")}"><p class="note">Dano contra o alvo: +${tier}${ficha.subclasse==="Membro dos Executores"?"d6":"d4"}.</p>`;
   if(ficha.classe==="Ocultista"&&(ficha.patrono||ficha.esfera)) h+=`<p class="note">Patrono: <b>${esc(ficha.patrono||"sem nome")}</b>${ficha.esfera?" · esfera: "+esc(ficha.esfera):""}</p>`;
   if(ficha.subclasse==="Artista Marcial"){
@@ -2124,6 +2166,10 @@ function renderPlay(){
     h+=`</div>`; const pa=POSES_MARCIAIS.find(x=>x.n===P.postura);
     h+=`<p class="note">${pa?esc(pa.t):"Assumir uma postura gasta 1 Ponto de Concentração."}</p>`;
   }
+  const us=usos();
+  if(us.length){ h+=`<h3 class="sub">Usos limitados</h3><p class="note">Toque quando usar. O descanso e o fim da sessão liberam de novo.</p><div class="chips">`;
+    us.forEach(u=>{ const on=!!P.usos[u.k]; h+=`<button class="nacao-opt${on?" sel":""}" style="--nc:var(--gold2)" data-uso="${esc(u.k)}" aria-pressed="${on}">${on?"✓ ":""}${esc(u.label)} <small style="font-weight:500">· por ${esc(u.esc)}</small></button>`; });
+    h+=`</div>`; }
   h+=`<h3 class="sub">Novo contador</h3><div class="row2"><input class="txt" id="newCnt" placeholder="Nome (ex.: Poções, Detenções)" aria-label="Nome do novo contador"><button class="btn sm alt" data-a="addc">Adicionar</button></div></div>`;
 
   // cartas
@@ -2147,6 +2193,9 @@ function renderPlay(){
   h+=`<div class="card"><h2 class="sec">Descanso</h2><p class="hint">Escolha dois movimentos por descanso. Cada botão já rola e aplica.</p>
     <h3 class="sub">Curto</h3><div class="chips"><button class="nacao-opt" data-rest="c-pv">Cuidar de ferimentos</button><button class="nacao-opt" data-rest="c-pf">Aliviar a fadiga</button>${s.armaduraBase>0?`<button class="nacao-opt" data-rest="c-arm">Reparar armadura</button>`:""}<button class="nacao-opt" data-rest="prep">Preparar-se</button></div>
     <h3 class="sub">Longo</h3><div class="chips"><button class="nacao-opt" data-rest="l-pv">Cuidar de todos os ferimentos</button><button class="nacao-opt" data-rest="l-pf">Aliviar toda a fadiga</button>${s.armaduraBase>0?`<button class="nacao-opt" data-rest="l-arm">Reparar toda a armadura</button>`:""}<button class="nacao-opt" data-rest="prep">Preparar-se</button></div>
+    <div class="row2" style="margin-top:10px"><button class="btn sm alt" data-fimrest="curto">Terminei um descanso curto</button><button class="btn sm alt" data-fimrest="longo">Terminei um descanso longo</button></div>
+    <p class="note">"Terminei" libera os usos limitados e zera o que a regra manda zerar.</p>
+    <h3 class="sub">Fim da sessão</h3><p class="note">Libera os usos por sessão e zera Inspiração, Maré e Dados de Oração.${ficha.subclasse==="Escolhido da Matança"?" Cada Dado de Matança vira 1 Esperança.":""}</p><button class="btn sm" data-fimrest="sessao">Encerrar sessão</button>
     ${ficha.comunidade==="Glacial"?`<p class="note">Glacial (Resistente): ao fazer um descanso, recupere 1 PV. <button class="btn sm alt" data-rest="glacial">Aplicar</button></p>`:""}</div>`;
 
   // escola
@@ -2158,7 +2207,11 @@ function renderPlay(){
   if(ficha.aposta) h+=`<p class="note"><b>Em jogo:</b> ${esc(ficha.aposta)}</p>`;
   h+=`<h3 class="sub">Ouro</h3>`;
   ["Punhados","Bolsas","Baús"].forEach((n,i)=>{ h+=`<div class="cnt"><div class="cl">${n}</div><div class="cc"><button data-ouro="${i}" data-cd="-1" aria-label="Menos ${n}">−</button><b>${P.ouro[i]||0}</b><button data-ouro="${i}" data-cd="1" aria-label="Mais ${n}">+</button></div></div>`; });
-  h+=`<label class="fld" for="invIn">Inventário</label><textarea class="txt" id="invIn" data-f="inv" placeholder="${esc(cl?cl.itens:"Itens")}">${esc(P.inv||"")}</textarea>
+  h+=`<h3 class="sub">Inventário</h3>`;
+  (P.itens||[]).forEach((it,i)=>{ h+=`<div class="cnt"><div class="cl"><input class="txt" style="margin:0;padding:8px 10px" data-itn="${i}" value="${esc(it.n)}" aria-label="Nome do item"></div><div class="cc"><button data-itq="${i}" data-cd="-1" aria-label="Menos ${esc(it.n)}">−</button><b>${it.q}</b><button data-itq="${i}" data-cd="1" aria-label="Mais ${esc(it.n)}">+</button></div></div>`; });
+  if(!(P.itens||[]).length) h+=`<p class="note">Nada ainda. Itens da classe: ${esc(cl?cl.itens:"—")}</p>`;
+  h+=`<div class="row2" style="margin-top:8px"><input class="txt" id="newItem" placeholder="Novo item (ex.: Poção de cura)" aria-label="Novo item"><button class="btn sm alt" data-a="additem">Adicionar</button></div><p class="note">Item com quantidade 0 some da lista.</p>
+    <label class="fld" for="invIn">Outros itens e anotações de inventário</label><textarea class="txt" id="invIn" data-f="inv" placeholder="Coisas sem contagem: o artefato celeste, cartas de amor, a chave do 3º andar…">${esc(P.inv||"")}</textarea>
     <label class="fld" for="notIn">Anotações</label><textarea class="txt" id="notIn" data-f="notas" placeholder="Pistas, nomes, dívidas, crushes…">${esc(P.notas||"")}</textarea></div>`;
   h+=`<button class="btn alt" data-a="home" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(195,206,255,.5)">Voltar para minhas fichas</button>`;
 
@@ -2182,6 +2235,14 @@ function playClick(e){
     if(k.indexOf("x:")===0){ const c=P.custom[+k.slice(2)]; if(c) c.v=Math.max(0,Math.min(mx,(c.v||0)+dl)); }
     else P.cont[k]=Math.max(0,Math.min(mx,(P.cont[k]||0)+dl)); }
   else if(ds.rmc!==undefined){ P.custom.splice(+ds.rmc,1); }
+  else if(ds.est){ P.estado[ds.est]=!P.estado[ds.est]; }
+  else if(ds.uso!==undefined){ if(P.usos[ds.uso]) delete P.usos[ds.uso]; else P.usos[ds.uso]=true; }
+  else if(ds.itq!==undefined){ const it=P.itens[+ds.itq]; if(it){ it.q=Math.max(0,Math.min(99,it.q+(+ds.cd))); if(it.q===0) P.itens.splice(+ds.itq,1); } }
+  else if(ds.a==="additem"){ const n=$("#newItem").value.trim(); if(n){ const ex=P.itens.find(x=>x.n.toLowerCase()===n.toLowerCase()); if(ex) ex.q++; else P.itens.push({n:n.slice(0,60),q:1}); } }
+  else if(ds.fimrest){ const t=ds.fimrest;
+    if(t==="curto"){ limpaUsos(["descanso","cena"]); restOut="Descanso curto encerrado: usos por descanso liberados."; }
+    else if(t==="longo"){ limpaUsos(["descanso","descanso longo","cena"]); P.estado.canal=false; P.estado.lobo=false; P.estado.fera=false; if(ficha.transformacao==="Vampiro"&&(P.cont.vamp||0)>0) P.cont.vamp--; if(ficha.classe==="Assassino") P.marca=""; restOut="Descanso longo encerrado: usos liberados"+(ficha.transformacao==="Vampiro"?" e 1 marcador de sangue removido":"")+"."; }
+    else { const mat=P.cont.mat||0; if(mat){ P.esp=Math.min(6,P.esp+mat); P.cont.mat=0; } limpaUsos(["descanso","descanso longo","cena","sessão"]); ["mare","ora"].forEach(k=>P.cont[k]=0); restOut="Sessão encerrada."+(mat?" "+mat+" Dado(s) de Matança viraram Esperança.":""); } }
   else if(ds.pos!==undefined){ if(P.postura===ds.pos) P.postura=null; else { P.postura=ds.pos; if((P.cont.pc||0)>0) P.cont.pc--; } }
   else if(ds.card){ const k=ds.card; if(P.reserva.includes(k)){ if(maoCartas().length<5) P.reserva=P.reserva.filter(x=>x!==k); else restOut="A mão já tem 5 cartas. Mande uma para a reserva antes."; } else P.reserva.push(k); }
   else if(ds.ouro!==undefined){ const i=+ds.ouro; P.ouro[i]=Math.max(0,Math.min(i===2?1:9,(P.ouro[i]||0)+(+ds.cd))); }
@@ -2212,8 +2273,19 @@ function playClick(e){
   else return;
   touch(); render();
 }
+function playChange(e){
+  if(mode!=="play"||!cur||cur.ro) return;
+  const k=e.target.dataset&&e.target.dataset.eq; if(!k) return;
+  const v=+e.target.value; ficha[k]=v;
+  if(k==="armaPrim"){ const it=ARMAS_PRIMARIAS[v]; if(it&&(it.maos==="duas"||it.lutador)) ficha.armaSec=0; }
+  if(k==="armaSec"&&v){ const it=ARMAS_PRIMARIAS[ficha.armaPrim]; if(it&&(it.maos==="duas"||it.lutador)){ ficha.armaSec=0; restOut="Sua arma principal ocupa as duas mãos."; } }
+  touch(); render();
+}
 function playInput(e){
   if(mode!=="play"||!cur) return;
+  const ds=e.target.dataset||{};
+  if(ds.tx){ cur.play.txt[ds.tx]=e.target.value; touch(); return; }
+  if(ds.itn!==undefined){ const it=cur.play.itens[+ds.itn]; if(it){ it.n=e.target.value.slice(0,60); touch(); } return; }
   const f=e.target.dataset&&e.target.dataset.f; if(!f) return;
   cur.play[f]=e.target.value; touch();
 }
@@ -2266,6 +2338,7 @@ function prevStep(){ if(step>0){step--;render();window.scrollTo(0,0);} else { se
 // ---------- início ----------
 document.getElementById("content").addEventListener("click",playClick);
 document.getElementById("content").addEventListener("input",playInput);
+document.getElementById("content").addEventListener("change",playChange);
 document.getElementById("tbHome").onclick=()=>{ cur=null; setMode("home"); };
 loadLocal();
 render();
