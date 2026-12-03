@@ -2121,6 +2121,19 @@ function renderPlay(){
     <div class="rollout">${o.tot} ${esc(o.tipo)}<small>${esc(o.txt)}</small><small>${esc(o.nota)}</small></div>`; }
   h+=`</div>`;
 
+  // experiências
+  h+=`<div class="card"><h2 class="sec">Experiências</h2><p class="hint">Gaste 1 Esperança para somar uma Experiência a um teste. "Usar" já marca ela no rolador acima.</p>`;
+  const exSlots=[["e0",ficha.experiencias[0]],["e1",ficha.experiencias[1]]];
+  if(ficha.nivel>=2) exSlots.push(["novo",{nome:ficha.expNivel2}]);
+  const listaE=listaExperiencias();
+  exSlots.forEach(([k,e],i)=>{ const nome=(e&&e.nome)||""; const li=listaE.findIndex(x=>x.nome===nome.trim());
+    const bonus=k==="novo"?2+(expBoostIds().includes("novo")?1:0):expBonus(i);
+    const tag=(k!=="novo"&&clankPrimario()&&ficha.expClank===i)?"Projeto Intencional":(k==="novo"?"Nível 2":"");
+    h+=`<div class="cnt"><div class="cl"><input class="txt" style="margin:0;padding:8px 10px" data-exn="${k}" value="${esc(nome)}" placeholder="Nome da Experiência" aria-label="Experiência ${i+1}" ${cur.ro?"readonly":""}>${tag?`<small>${esc(tag)}</small>`:""}</div>
+      <div class="cc"><b>+${bonus}</b>${cur.ro?"":`<button class="btn sm" style="width:auto;height:auto;border-radius:999px;margin:0;padding:9px 14px;font-size:13.5px;background:var(--ember);border-color:var(--ember);color:#fff" data-usaexp="${li}" ${li<0||P.esp<1?"disabled":""}>Usar</button>`}</div></div>`; });
+  if(ficha.nivel<2) h+=`<p class="note">No nível 2 você ganha mais uma Experiência (+2). Use "Editar / subir de nível".</p>`;
+  h+=`</div>`;
+
   // armas
   const ap=ficha.armaPrim!=null?ARMAS_PRIMARIAS[ficha.armaPrim]:null, as=ficha.armaSec?ARMAS_SECUNDARIAS[ficha.armaSec]:null;
   h+=`<div class="card"><h2 class="sec">Armas</h2>`;
@@ -2235,6 +2248,7 @@ function playClick(e){
     if(k.indexOf("x:")===0){ const c=P.custom[+k.slice(2)]; if(c) c.v=Math.max(0,Math.min(mx,(c.v||0)+dl)); }
     else P.cont[k]=Math.max(0,Math.min(mx,(P.cont[k]||0)+dl)); }
   else if(ds.rmc!==undefined){ P.custom.splice(+ds.rmc,1); }
+  else if(ds.usaexp!==undefined){ const i=+ds.usaexp; if(i>=0&&!rollSt.exps.includes(i)) rollSt.exps.push(i); render(); const d=document.querySelector('button[data-a="roll"]'); if(d) d.scrollIntoView({block:"center"}); return; }
   else if(ds.est){ P.estado[ds.est]=!P.estado[ds.est]; }
   else if(ds.uso!==undefined){ if(P.usos[ds.uso]) delete P.usos[ds.uso]; else P.usos[ds.uso]=true; }
   else if(ds.itq!==undefined){ const it=P.itens[+ds.itq]; if(it){ it.q=Math.max(0,Math.min(99,it.q+(+ds.cd))); if(it.q===0) P.itens.splice(+ds.itq,1); } }
@@ -2285,6 +2299,7 @@ function playInput(e){
   if(mode!=="play"||!cur) return;
   const ds=e.target.dataset||{};
   if(ds.tx){ cur.play.txt[ds.tx]=e.target.value; touch(); return; }
+  if(ds.exn&&!cur.ro){ const v=e.target.value.slice(0,80); if(ds.exn==="novo") ficha.expNivel2=v; else { const i=+ds.exn.slice(1); ficha.experiencias[i]=Object.assign({bonus:2},ficha.experiencias[i],{nome:v}); } rollSt.exps=[]; touch(); return; }
   if(ds.itn!==undefined){ const it=cur.play.itens[+ds.itn]; if(it){ it.n=e.target.value.slice(0,60); touch(); } return; }
   const f=e.target.dataset&&e.target.dataset.f; if(!f) return;
   cur.play[f]=e.target.value; touch();
